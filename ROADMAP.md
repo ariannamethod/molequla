@@ -23,10 +23,7 @@ What was agreed to happen to the second molequla and in what order. Entries are 
 - **2026-12-27 · world feed.** Eye (Ocelli now, Omni later), ears, place and memory routed to islands through their courts.
 - **2026-12-27 · move to Stan.** After Stan is set up and its fan is installed: slice, quota and volume set from measurements on Stan, then the organs move from the phone.
 
-## Open decisions (Oleg)
-
-- **License.** Netta and Leo are AGPL-3.0. If the islands vendor `leo.c`, molequla moves to AGPL-3.0 as wolfe did; if they build it from its upstream repository as a separate program, GPL-3.0 can stay.
-
 ## Closed
 
 - **2026-12-27 · the first molequla kept whole.** `legacy` locked at `c1cbc47`; the lock refused a force-update and a delete (MOLEQULALOG3, genesis).
+- **2026-12-27 · license.** AGPL-3.0, Oleg's word: every organism of the Method is AGPL-3.0, notorch and the frameworks stay GPL-3.0; `senses/` keeps its GPL-3.0 folders.

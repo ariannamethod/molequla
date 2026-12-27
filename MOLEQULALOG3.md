@@ -46,3 +46,7 @@ Leo holds the question on earth and air, does not yet on water, and is near a ti
 ### The senses after the move
 
 Two pointers into the first organism's files were redirected to `legacy` (`senses/ears/README.md:98`, the comment at `senses/ears/soundscape.h:72`). `make test-soundscape` on a copy of `senses/ears` in the Ubuntu chroot, which has `/usr/local/include/ariannamethod/notorch.h` and `/usr/local/lib/libnotorch.a`: `7 pass, 0 fail`. The same target does not build in plain Termux on this phone today, because Termux has no `ariannamethod/notorch.h` installed (`mel.h:23`); the engines build where notorch is installed.
+
+## 2026-12-27 — license (Defender, phone-1)
+
+molequla moves to AGPL-3.0 on Oleg's word: every organism of the Method is AGPL-3.0, while notorch and the frameworks stay GPL-3.0. `LICENSE` is the AGPL-3.0 text byte for byte as in netta, leo2 and wolfe (`sha256` prefix `0d96a4ff68ad6d4b` in all four). The folders under `senses/` keep the GPL-3.0 LICENSE they arrived with.

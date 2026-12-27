@@ -121,4 +121,4 @@ C for the islands, C++17 for the mycelium, AML for the will, notorch for every w
 
 ## License
 
-GPL-3.0, see [`LICENSE`](LICENSE). Each folder under `senses/` keeps the LICENSE it arrived with.
+AGPL-3.0, see [`LICENSE`](LICENSE), like every organism of the Method; notorch and the frameworks stay GPL-3.0. Each folder under `senses/` keeps the GPL-3.0 LICENSE it arrived with.

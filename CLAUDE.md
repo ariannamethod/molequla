@@ -9,7 +9,7 @@ checkpoints trained in capped sessions on notorch with Chuck. The README is the
 spec; read it whole before touching anything. The first molequla — the
 four-language GPT ecology the Zenodo paper (10.5281/zenodo.21046231) describes —
 lives complete on the locked `legacy` branch; read it there for lineage, never
-revive its code into `main` by copy. GPL-3.0+, co-authored by Oleg Ataeff and
+revive its code into `main` by copy. AGPL-3.0, co-authored by Oleg Ataeff and
 Claude. Several Claude nodes work in this tree, so assume someone else is
 mid-commit while you read this.
 
