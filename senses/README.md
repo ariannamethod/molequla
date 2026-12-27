@@ -77,5 +77,5 @@ phone.
 
 ## Licence
 
-GPL-3.0, like the rest of the tree; each folder keeps the LICENSE it arrived
+GPL-3.0: each folder keeps the LICENSE it arrived
 with.
