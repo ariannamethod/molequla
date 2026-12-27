@@ -23,7 +23,7 @@ This file is the specification. An organ is called built only when a gate that w
 
 | organ | what it is | language | state |
 |---|---|---|---|
-| element corpora | `nonames_{earth,water,air,fire}.txt`, dialogues in `H:` / `A:` lines | text | present; first measurements in the log |
+| element corpora | `nonames_{earth,water,air,fire}.txt`, the original dialogues in `H:` / `A:` lines, and `nonames_<element>_sol.txt` beside each, generated in the element's voice and admitted by `tools/grow_filter` (2630–2704 pairs per element together) | text | present; measured in the log |
 | senses | `senses/ocelli` (the eye), `senses/ears` (speech and soundscape) | C on notorch | present, carried over from the first molequla, run by hand |
 | islands | four Netta-lineage mouths, one engine | C | designed |
 | DNA exchange | islands eat each other's speech through their own courts | C | designed |
