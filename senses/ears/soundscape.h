@@ -69,7 +69,7 @@ typedef struct {
     float hpf_hz;         /* SND_HPF_HZ        one-pole high pass in front of everything, Hz */
 } snd_cfg;
 
-/* Defaults measured on this phone; see soundscape.c and MOLEQULALOG2.md. */
+/* Defaults measured on this phone; see soundscape.c and MOLEQULALOG2.md on legacy. */
 void snd_cfg_defaults(snd_cfg *c);
 /* Each field overridden by the environment variable named beside it above. */
 void snd_cfg_from_env(snd_cfg *c);
