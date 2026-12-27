@@ -6,13 +6,11 @@ were their own repositories before 2026-09-13, and both are in this tree now by
 Oleg's decision — one folder, no satellite repository for either, history
 carried across with `git subtree add` rather than flattened into a copy.
 
-Nothing here is linked into the Go build. `go list ./...` does not see these
-directories, because there is no `.go` file in them and cgo compiles only the
-`.c` beside a Go package; each engine is built by its own Makefile and run as a
-separate process by a shell script. That is deliberate. The eye carries its own
+Nothing here is linked into an organ of molequla. Each engine is built by its own
+Makefile and run as a separate process. That is deliberate. The eye carries its own
 copy of notorch (`ocelli/notorch.c`) and the ears link the system `libnotorch.a`;
-putting either inside the organism's address space would put a gigabyte of vision
-weights next to four growing organisms on an 8 GB phone.
+putting either inside an organ's address space would put a gigabyte of vision
+weights next to the islands and the mycelium on a small host.
 
 | | what it is | build | gate |
 |---|---|---|---|
@@ -20,28 +18,27 @@ weights next to four growing organisms on an 8 GB phone.
 | `ears/` | the ear — OpenAI Whisper in C on notorch: ggml `.bin` reader, a log-mel front end written from scratch because notorch has no FFT, encoder, decoder, tokenizer | `cd senses/ears && make` → `./ears <model.bin> <wav>` | `make test` — five gates: the describer's fixture table, then mel, encoder, transcript (token for token under pure greedy, 6 rows) and speed against whisper.cpp as oracle. Runs in `EARSLOG.md`. |
 | `ears/soundscape` | the same ear's other half — what a transcript throws away. No weights: `nt_stft` over the same wav, level percentiles, band ratios, spectral flatness, peak prominence, onsets, envelope autocorrelation and 2-8 Hz modulation, and one English line naming the kind of sound (`quiet room`, `a single loud transient`, `music is audible`, `speech-like modulation, words unclear`, `repeated mechanical noise`, `steady broadband noise`, or none of those) | `cd senses/ears && make soundscape` → `./soundscape [-v] <wav>` | `make test-soundscape` — seven fixtures synthesised in C, one per label, each of which must produce its own label and therefore none of the others. Red by moving a threshold: `SND_QUIET_DB=-80`, `SND_SPEECH_BAND=1.1`. |
 
-`place` has no folder here. It is thirty lines of `bash` inside
-`../phone1/senses.sh` — `termux-location`, then open-meteo and nominatim over
-`curl` and `jq` — and an organ that is a shell function does not get a directory
-to look like the other two.
+`place` has no folder here. In the first molequla it was thirty lines of `bash`
+inside `phone1/senses.sh` — `termux-location`, then open-meteo and nominatim over
+`curl` and `jq` — and it returns with the world feed of the second (root README,
+*The world*).
 
-## What drives them
+## What drove them
 
-`../phone1/senses.sh` is the only caller: one pass of eye, ears and place, then
-exit. The eye's part of a pass is a window of frames rather than one frame —
+The first molequla's driver, `phone1/senses.sh`, stays on the `legacy` branch
+(`git show legacy:phone1/senses.sh`) together with `phone1/README.md` and its
+measured behaviour. Its contract is what the world feed of this organism
+inherits; until the feed lands, the engines are run by hand. The driver made
+one pass of eye, ears and place, then exited. The eye's part of a pass is a window of frames rather than one frame —
 `SENSES_EYE_WINDOW` of them, `SENSES_EYE_SPACING` apart, cameras cycled from
 `SENSES_EYE_PATTERN` — and the ears' part runs both binaries over the same wav,
 `ears` for the words and `soundscape` for the sound, which is why a pass can now
-leave two fragments in `sound/` and used to leave none when the room was quiet. It runs in its own short slots between the colony's windows, writes what it
-found into `$MOLEQULA_RUN/dna/output/{world,sound,place}/` as timestamped
-fragments, and the organisms eat those with `--dna-extra-sources
-world,sound,place`. Every engine path and every model path in it is one
-environment variable — `SENSES_EYE`, `SENSES_EYE_MODEL`, `SENSES_EYE_MMPROJ`,
-`SENSES_ASR`, `SENSES_ASR_MODEL` — which is how `ears` replaced whisper.cpp's
-`whisper-cli` without the rest of the script changing, and how `whisper-cli`
-goes back in as the fallback. `phone1/README.md` has the measured behaviour:
-what the eye wrote on the first night, what it costs, and when it refuses to
-open.
+leave two fragments in `sound/` and used to leave none when the room was quiet. It ran in its own short slots between the colony's windows and wrote what it
+found as timestamped fragments for the organisms to eat. Every engine path and
+every model path in it is one environment variable — `SENSES_EYE`,
+`SENSES_EYE_MODEL`, `SENSES_EYE_MMPROJ`, `SENSES_ASR`, `SENSES_ASR_MODEL` — which
+is how `ears` replaced whisper.cpp's `whisper-cli` without the rest of the script
+changing, and how `whisper-cli` goes back in as the fallback.
 
 Every engine the pass starts runs under a wall-clock cap the pass counts itself
 — one frame of the eye at `SENSES_EYE_FRAME_TIMEOUT` (90 s, against 13-14 s

@@ -95,7 +95,7 @@ reads the ggml format as it ships:
 Multilingual, not the `.en` variants — `ears` v1 requires a multilingual vocab
 (51865 entries) because the special-token layout is derived from it. On phone-1
 the same two files are kept at `~/models/ears/`, outside the tree, where
-`phone1/senses.sh` reads them; they are mirrored on Hugging Face under
+the first molequla's driver (`phone1/senses.sh`, on `legacy`) read them; they are mirrored on Hugging Face under
 [`ataeff/molequla`](https://huggingface.co/ataeff/molequla) in `ears/`.
 
 ## Parity

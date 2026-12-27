@@ -1,115 +1,24 @@
-# Byte-compiled / optimized / DLL files
-__pycache__/
-*.py[cod]
-*$py.class
-
-# C extensions
-*.so
-
-# Distribution / packaging
-.Python
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
-*.egg-info/
-.installed.cfg
-*.egg
-
-# PyInstaller
-*.manifest
-*.spec
-
-# Installer logs
-pip-log.txt
-pip-delete-this-directory.txt
-
-# Unit test / coverage reports
-htmlcov/
-.tox/
-.coverage
-.coverage.*
-.cache
-nosetests.xml
-coverage.xml
-*.cover
-.hypothesis/
-
-# Environments
-.env
-.venv
-env/
-venv/
-ENV/
-env.bak/
-venv.bak/
-
-# molequla specific
-memory.sqlite3
-memory.sqlite3-shm
-memory.sqlite3-wal
-molequla_ckpt.json
-*.pkl
-*.npz
-
-# run-archive weight checkpoints — hundreds of MB, exceed GitHub's file limit.
-# Run logs / util / DNA snapshots ARE committed; weights are mirrored off-repo.
-parent_ckpt.json
-final_weights.tgz
-child_artifacts.tgz
-
-# Go build artifacts
-macrogpt_bin
-/molequla
-/molequla_cgo
-# Match molequla_cgo binary at any depth (per-cell archive copies)
-molequla_cgo
-
-# Rust build artifacts
-/target/
-Cargo.lock
-
-# IDE
-.idea/
-.vscode/
-*.swp
-*.swo
-
-# OS
-.DS_Store
-Thumbs.db
-_codeql_detected_source_root
-molequla_bin
-molequla_c
-molequla_go
-molequla_new
+# build products
 *.o
-*.dylib
-ariannamethod/*.o
-modules/gpu/csrc/*.o
-modules/gpu/csrc/*.a
-ariannamethod/*.so
-ariannamethod/*.dylib
+*.a
+*.so
+*.dSYM/
 
-# Railway local data dir (state lives on volume in production)
-/data/
-
-# Reference clones for inspiration (arianna.c, dario, ...) — not part of the repo
+# reference clones for reading and lineage, never a dependency
 /reffs/
 
-# Senses weights. Both organs carry a `models/` line in their own .gitignore,
-# which matches a directory and not the symlink the phone actually has there
-# (senses/ocelli/models -> ~/models/ocelli). Neither engine needs the symlink:
-# EYE_MODEL / EYE_MMPROJ name the eye's files and SENSES_ASR_MODEL the ears'.
-# Build products are covered by senses/*/.gitignore — the `ocelli` and `ears`
-# binaries are built, never committed.
+# runtime state: grown corpora, ledgers, checkpoints, logs of a living run
+/run/
+/store/
+*.ckpt
+*.bin
+*.gguf
+
+# senses weights live on Hugging Face (ataeff/molequla) and under ~/models;
+# build products are covered by senses/*/.gitignore
 /senses/ocelli/models
 /senses/ears/models
+
+# secrets never enter the tree
+.env
+*.key
