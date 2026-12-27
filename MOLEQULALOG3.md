@@ -50,3 +50,35 @@ Two pointers into the first organism's files were redirected to `legacy` (`sense
 ## 2026-12-27 — license (Defender, phone-1)
 
 molequla moves to AGPL-3.0 on Oleg's word: every organism of the Method is AGPL-3.0, while notorch and the frameworks stay GPL-3.0. `LICENSE` is the AGPL-3.0 text byte for byte as in netta, leo2 and wolfe (`sha256` prefix `0d96a4ff68ad6d4b` in all four). The folders under `senses/` keep the GPL-3.0 LICENSE they arrived with.
+
+## 2026-12-27 — richer corpora (Defender, phone-1)
+
+The genesis measurements showed the case: corpora of 120–175 KB let Netta's mouth climb to 0.4847 coverage against the 0.50 ceiling, and Leo did not hold the question on water and fire. Each element now has a second file beside its original, `nonames_<element>_sol.txt`, and the originals are untouched.
+
+**Models.** One water batch of 25 pairs was drawn from four models with the same prompt: gpt-5.5 and gpt-5.6-sol repeated the corpus's own question template (*how does X understand Y*), gpt-6.3-astra and gpt-6.2-sol wrote concrete images. Oleg chose the two sol models, gpt-5.6-sol for eloquence, and asked for an explicit poetic instruction: build metaphors, draw parallels, set things side by side. With that instruction and a required variety of question forms, the template fell to 0–1 question per batch of 25 across all four elements.
+
+**Generation.** `tools/grow_corpus.sh <element> <calls> <outdir>`: 25 pairs per call, gpt-5.6-sol on odd calls and gpt-6.2-sol on even ones, each call shown 40 random pairs of the element's own corpus; the full prompt is in the script. First pass: earth 102 calls, water 88, air 102, fire 90, 9550 candidates; `usage.log` totals 893224 input and 454752 output tokens. Of the 6865 pairs that pass admitted, one named Berlin, while Tokyo was named 183 times; the second pass ran with `GROW_CITIES=rotate`, which names Berlin and two cities from a 36-city rotation in every call: earth 21 calls, water 12, air 26, fire 17, 1900 candidates, 181250 input and 91264 output tokens.
+
+**Admission.** `tools/grow_filter <corpus> <candidates.tsv> <out>` refuses, in order, bad form, an exact repeat of a normalized question, a question whose word set has Jaccard ≥ 0.8 with one already present, and any 32-byte span copied from the corpus. Its gate `tools/test_grow_filter.sh` checks the fixture's exact counts (`kept=1 form=1 exact=3 near=1 copy=1`) and goes red when either the near-duplicate or the copy gate is disabled at build time (`-DNEAR=0.99` gives `near=0`, `-DSPAN=200` gives `copy=0`).
+
+| element | candidates | admitted | exact | near | copy | pairs with original | Berlin lines |
+|---|---|---|---|---|---|---|---|
+| earth | 3075 | 2187 | 561 | 113 | 214 | 2687 | 34 |
+| water | 2500 | 1913 | 283 | 135 | 169 | 2704 | 10 |
+| air | 3200 | 2130 | 589 | 207 | 274 | 2630 | 30 |
+| fire | 2675 | 1923 | 437 | 118 | 197 | 2688 | 20 |
+
+`nonames_earth.txt` has no trailing newline, so anything that reads an original and its `_sol` file as one stream must put a newline between them; the first court run on earth failed on exactly that join (`leo: invalid dialogue on line 2324`).
+
+**Leo's court**, same binary and method as at genesis, on original plus `_sol`:
+
+| element | genesis: better / equal / worse | grown: better / equal / worse | verbatim in the paired arm, genesis → grown |
+|---|---|---|---|
+| earth | 33 / 0 / 17 | 172 / 16 / 80 | 11 of 50 → 27 of 268 |
+| water | 33 / 7 / 39 | 144 / 14 / 112 | 28 of 79 → 81 of 270 |
+| air | 28 / 5 / 17 | 140 / 13 / 110 | 13 of 50 → 71 of 263 |
+| fire | 34 / 11 / 31 | 141 / 19 / 108 | 18 of 76 → 66 of 268 |
+
+Water and fire turn from losing or tying into holding the question; earth and air keep their margin on five times as many held-out items. After the first pass alone the margins were wider on earth (164 / 14 / 54) and fire (139 / 20 / 79); the city-heavy second pass narrowed them, which is a cost of the world entering the corpus, measured rather than hidden.
+
+**Netta's court** on original plus `_sol`, five seeds, `--corridor 1`: SPEECH PASS on all four. Maximum coverage ≥ 32 bytes, genesis → grown: earth 0.2266 → 0.2887, water 0.4006 → 0.3785, air 0.4697 → 0.3541, fire 0.4847 → 0.4834; longest copied match earth 61, water 58, air 56, fire 70 bytes. Fire stays near the ceiling, so its island needs its own anti-copy margin when it is built.

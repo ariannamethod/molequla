@@ -22,3 +22,6 @@
 # secrets never enter the tree
 .env
 *.key
+
+# tools build output
+/tools/grow_filter
